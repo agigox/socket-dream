@@ -1,0 +1,368 @@
+define1: &phase_transitions_base
+  begin: &begin_phase
+    currentPhaseId: begin
+    nextPhaseId: otc
+    enabledPhases:
+      begin: true
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+    defaultDuration: 10
+  otc: &otc_phase
+    currentPhaseId: otc
+    nextPhaseId: ma
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+    defaultDuration: 10
+  ma: &ma_phase
+    currentPhaseId: ma
+    nextPhaseId: spotJ_1
+    enabledPhases:
+      otc: true
+    defaultDuration: 10
+  spotJ_1: &spotJ_1_phase
+    currentPhaseId: spotJ_1
+    nextPhaseId: arenh
+    enabledPhases:
+      otc: true
+    defaultDuration: 10
+  arenh: &arenh_phase
+    currentPhaseId: arenh
+    nextPhaseId: rp
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+    defaultDuration: 10
+  rp: &rp_phase
+    currentPhaseId: rp
+    nextPhaseId: enr
+    enabledPhases:
+      otc: true
+      enr: true
+    defaultDuration: 10
+  enr: &enr_phase
+    currentPhaseId: enr
+    nextPhaseId: epex_ij
+    enabledPhases:
+      otc: true
+      epex: true
+      rp: true
+      enr: true
+    defaultDuration: 10
+  epex_ij: &epex_ij
+    currentPhaseId: epex_ij
+    nextPhaseId: end
+    enabledPhases:
+      otc: true
+      epex_ij: true
+      rp: true
+      epex: true
+      enr: true
+    defaultDuration:
+  end: &end_phase
+    currentPhaseId: end
+    nextPhaseId: ''
+    enabledPhases:
+      rp: true
+      spotJ_1: true
+      epex: true
+      end: true
+    defaultDuration: 0
+
+define3: &productions_base
+  '1':
+    {
+      id: '1',
+      name: 'centrale 1',
+      type: 'hydro',
+      pmin: 200,
+      pmax: 1000,
+      cost: 10,
+    }
+  '2':
+    {
+      id: '2',
+      name: 'centrale 2',
+      type: 'coal',
+      pmin: 200,
+      pmax: 1500,
+      cost: 10,
+    }
+
+define4: &productions_base2
+  '3':
+    { id: '3', name: 'centrale 3', type: 'wind', pmin: 0, pmax: 2000, cost: 1 }
+  '4':
+    { id: '4', name: 'centrale 4', type: 'solar', pmin: 10, pmax: 300, cost: 0 }
+
+define2: &actors_base
+  '1':
+    actorId: '1'
+    name: RTE
+    role: RTE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production: {}
+  '2':
+    actorId: '2'
+    name: EDF
+    role: RE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production: *productions_base2
+  '3':
+    actorId: '3'
+    name: CNR
+    role: RE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production: *productions_base
+  '4':
+    actorId: '4'
+    name: PLAYER_11
+    role: RE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production: *productions_base
+  '5':
+    actorId: '5'
+    name: TRADER JOE
+    role: TRADER
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production: {}
+phases:
+  - { id: '1', name: 'otc' }
+  - { id: '2', name: 'epexj_1' }
+  - { id: '3', name: 'ajustements' }
+  - { id: '4', name: 'règlement des écarts' }
+  - { id: '5', name: 'begin' }
+  - { id: '6', name: 'end' }
+  - { id: '7', name: 'foreignCapacityOffers' }
+
+scenarios:
+  - description: 'this scenario should produce validation errors.'
+    id: '1034'
+    initialPhase: begin
+    phaseTransitions: *phase_transitions_base
+    actors: *actors_base
+    name: 'Failling scenario'
+  - description: "tout petit scénario avec juste l'OTC et l'EPEXJ-1"
+    targetTimeSlot: '2023/03/01T18h30'
+    playersCount:
+      min: 2
+      max: 5
+    epexPrice: 400
+    solarPrice: 48
+    windPrice: 75
+    coefBaseConso: 0.7
+    coefVariation: 0.1
+    consumerEnergyPrice: 40
+    consumerGreenEnergyPrice: 25
+    maxPriceHazard: 3000
+    maxRatioHazard: 100
+    edfRegulatedPrice: 42
+    edfTotalVolumeAllowed: 1000000
+    edfActorId: '2'
+    enrCoef: 0.7
+    initialPhase: begin
+    phaseTransitions: *phase_transitions_base
+    actors: *actors_base
+    id: '2034'
+    name: 'tout petit scénario'
+  - id: '293'
+    name: cyclic scenario
+    description: 'tout petit scénario en boucle'
+    playersCount:
+      min: 2
+      max: 2
+    epexPrice: 400
+    solarPrice: 48
+    windPrice: 75
+    coefBaseConso: 0.7
+    coefVariation: 0.1
+    consumerEnergyPrice: 40
+    consumerGreenEnergyPrice: 25
+    maxPriceHazard: 3000
+    maxRatioHazard: 100
+    edfRegulatedPrice: 42
+    edfTotalVolumeAllowed: 1000000
+    edfActorId: '2'
+    enrCoef: 0.7
+    targetTimeSlot: '1990/01/01T08h30'
+    initialPhase: begin
+    actors: *actors_base
+    production: *productions_base
+    phaseTransitions:
+      begin: *begin_phase
+      otc: *otc_phase
+      ma: *ma_phase
+      spotJ_1: *spotJ_1_phase
+      arenh: *arenh_phase
+      end: *end_phase
+      enr:
+        currentPhaseId: enr
+        nextPhaseId: otc
+        enabledPhases:
+          enr: true
+        defaultDuration: 10
+  - description: 'test Rachat rp'
+    id: '20345'
+    name: 'test rp'
+    targetTimeSlot: '2023/03/01T18h30'
+    playersCount:
+      min: 1
+      max: 5
+    epexPrice: 400
+    solarPrice: 48
+    windPrice: 75
+    coefBaseConso: 0.7
+    coefVariation: 0.1
+    consumerEnergyPrice: 40
+    consumerGreenEnergyPrice: 25
+    maxPriceHazard: 3000
+    maxRatioHazard: 100
+    edfRegulatedPrice: 42
+    edfTotalVolumeAllowed: 1000000
+    edfActorId: '2'
+    enrCoef: 0.7
+    energyLossCoef: 0.03
+    initialPhase: begin
+    actors: *actors_base
+    production: *productions_base
+    phaseTransitions:
+      begin:
+        currentPhaseId: begin
+        nextPhaseId: otc
+        enabledPhases:
+          otc: true
+          rp: true
+        defaultDuration: 10
+      otc:
+        currentPhaseId: otc
+        nextPhaseId: rp
+        enabledPhases:
+          otc: true
+          rp: true
+        defaultDuration: 10
+      rp:
+        currentPhaseId: rp
+        nextPhaseId: otc
+        enabledPhases:
+          otc: true
+          rp: true
+        defaultDuration: 10
+  - description: 'test Rachat Marche Ajustement'
+    id: '90345'
+    name: 'test ma'
+    targetTimeSlot: '2023/03/01T18h30'
+    playersCount:
+      min: 1
+      max: 5
+    epexPrice: 400
+    solarPrice: 48
+    windPrice: 75
+    coefBaseConso: 0.7
+    coefVariation: 0.1
+    consumerEnergyPrice: 40
+    consumerGreenEnergyPrice: 25
+    maxPriceHazard: 3000
+    maxRatioHazard: 100
+    edfRegulatedPrice: 42
+    edfTotalVolumeAllowed: 1000000
+    edfActorId: '2'
+    enrCoef: 0.7
+    energyLossCoef: 0.03
+    initialPhase: begin
+    actors: *actors_base
+    production: *productions_base
+    phaseTransitions:
+      begin:
+        currentPhaseId: begin
+        nextPhaseId: otc
+        enabledPhases:
+          otc: true
+          ma: true
+          end: true
+        defaultDuration: 5
+      otc:
+        currentPhaseId: otc
+        nextPhaseId: ma
+        enabledPhases:
+          otc: true
+          ma: true
+          end: true
+        defaultDuration: 5
+      ma:
+        currentPhaseId: ma
+        nextPhaseId: otc
+        enabledPhases:
+          otc: true
+          ma: true
+          end: true
+        defaultDuration: 10
+  - description: 'scénario par default 2'
+    id: '90545'
+    name: 'scénario par default 2'
+    targetTimeSlot: '2025/03/04T18h30'
+    playersCount:
+      min: 2
+      max: 5
+    epexPrice: 400
+    solarPrice: 48
+    windPrice: 75
+    coefBaseConso: 0.7
+    coefVariation: 0.1
+    consumerEnergyPrice: 40
+    consumerGreenEnergyPrice: 25
+    maxPriceHazard: 3000
+    maxRatioHazard: 100
+    edfRegulatedPrice: 42
+    edfTotalVolumeAllowed: 1000000
+    edfActorId: '2'
+    enrCoef: 0.7
+    energyLossCoef: 0.03
+    initialPhase: otc
+    actors: *actors_base
+    production: *productions_base
+    phaseTransitions:
+      otc:
+        currentPhaseId: otc
+        nextPhaseId: ma
+        enabledPhases:
+          otc: true
+          ma: true
+          spotJ_1: true
+        defaultDuration: 10
+      ma:
+        currentPhaseId: ma
+        nextPhaseId: spotJ_1
+        enabledPhases:
+          otc: true
+          ma: true
+          spotJ_1: true
+        defaultDuration: 10
+      spotJ_1: &spotJ_1_phase
+        currentPhaseId: spotJ_1
+        nextPhaseId: end
+        enabledPhases:
+          otc: true
+          ma: true
+          spotJ_1: true
+        defaultDuration: 10
+      end: &end_phase
+        currentPhaseId: end
+        enabledPhases:
+          otc: true
+          spotJ_1: true
+          ma: true
+          end: true

@@ -1,0 +1,336 @@
+id: '12034'
+name: 'scénario par default'
+description: "tout petit scénario avec juste l'OTC et l'EPEXJ-1"
+targetTimeSlot: '2023/03/01T18h30'
+phaseTransitions:
+  # begin: &begin_phase
+  #   currentPhaseId: begin
+  #   nextPhaseId: ma
+  #   enabledPhases:
+  #     begin: true
+  #     otc: true
+  #     spotJ_1: true
+  #     arenh: true
+  #     enr: true
+  #     rp: true
+  #     epex_ij: true
+  #     inter_connect: true
+  #     ma: true
+  #     epex_j-1: true
+  #     end: true
+  #   defaultDuration: 10
+  enr: &enr_phase
+    currentPhaseId: enr
+    nextPhaseId: arenh
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+    defaultDuration: 10
+  arenh: &arenh_phase
+    currentPhaseId: arenh
+    nextPhaseId: rp
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+    defaultDuration: 10
+  rp: &rp_phase
+    currentPhaseId: rp
+    nextPhaseId: spotJ_1
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+    defaultDuration: 10
+  spotJ_1: &spotJ_1_phase
+    currentPhaseId: spotJ_1
+    nextPhaseId: ma
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+    defaultDuration: 10
+  ma: &ma_phase
+    currentPhaseId: ma
+    nextPhaseId: ij
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+    defaultDuration: 10
+  ij: &ij_phase
+    currentPhaseId: ij
+    nextPhaseId: end
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+    defaultDuration: 10
+  end: &end_phase
+    currentPhaseId: end
+    enabledPhases:
+      otc: true
+      spotJ_1: true
+      arenh: true
+      enr: true
+      rp: true
+      epex_ij: true
+      inter_connect: true
+      ma: true
+      epex_j-1: true
+      end: true
+actors:
+  '1':
+    actorId: '1'
+    name: RTE
+    role: RTE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: ''
+    production: {}
+  '2':
+    actorId: '2'
+    name: EDF
+    role: RE
+    description: EDF is a special type of Balance Responsible Enity, that have more responsabilities and obligations compared to the rest for historical reasons.
+    avatarIcon: null
+    production:
+      '2':
+        {
+          id: '2',
+          name: 'centrale 2',
+          type: 'coal',
+          pmin: 200,
+          pmax: 1500,
+          cost: 10,
+        }
+      '4':
+        {
+          id: '4',
+          name: 'centrale 4',
+          type: 'solar',
+          pmin: 250,
+          pmax: 5000,
+          cost: 10,
+        }
+      '50':
+        {
+          id: '50',
+          name: 'centrale 50',
+          type: 'coal',
+          pmin: 500,
+          pmax: 3000,
+          cost: 15,
+        }
+      '60':
+        {
+          id: '60',
+          name: 'centrale 60',
+          type: 'hydro',
+          pmin: 300,
+          pmax: 1500,
+          cost: 20,
+        }
+  '3':
+    actorId: '3'
+    name: CNR
+    role: RE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production:
+      '1':
+        {
+          id: '1',
+          name: 'centrale 1',
+          type: 'hydro',
+          pmin: 200,
+          pmax: 1000,
+          cost: 10,
+        }
+      '3':
+        {
+          id: '3',
+          name: 'centrale 3',
+          type: 'wind',
+          pmin: 400,
+          pmax: 2000,
+          cost: 1,
+        }
+      '80':
+        {
+          id: '80',
+          name: 'centrale 80',
+          type: 'coal',
+          pmin: 350,
+          pmax: 1200,
+          cost: 8,
+        }
+      '90':
+        {
+          id: '90',
+          name: 'centrale 90',
+          type: 'coal',
+          pmin: 300,
+          pmax: 1300,
+          cost: 5,
+        }
+      '100':
+        {
+          id: '100',
+          name: 'centrale 100',
+          type: 'coal',
+          pmin: 500,
+          pmax: 1000,
+          cost: 2,
+        }
+  '4':
+    actorId: '4'
+    name: PLAYER_11
+    role: RE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production: {}
+  '5':
+    actorId: '5'
+    name: BNP PARIBAS CFL
+    role: TRADER
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production: {}
+  '6':
+    actorId: '6'
+    name: Good player
+    role: RE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production:
+      '6':
+        {
+          id: '6',
+          name: 'centrale 6',
+          type: 'hydro',
+          pmin: 600,
+          pmax: 4000,
+          cost: 5,
+        }
+      '7':
+        {
+          id: '7',
+          name: 'centrale 7',
+          type: 'wind',
+          pmin: 50,
+          pmax: 400,
+          cost: 4,
+        }
+  '7':
+    actorId: '7'
+    name: CNR 2
+    role: RE
+    description: LORemE WK LKQWNQD klwd KLWdnw wkqldk
+    avatarIcon: null
+    production:
+      '11':
+        {
+          id: '11',
+          name: 'centrale 11',
+          type: 'hydro',
+          pmin: 200,
+          pmax: 1000,
+          cost: 10,
+        }
+      '13':
+        {
+          id: '13',
+          name: 'centrale 13',
+          type: 'wind',
+          pmin: 400,
+          pmax: 2000,
+          cost: 1,
+        }
+      '180':
+        {
+          id: '180',
+          name: 'centrale 180',
+          type: 'coal',
+          pmin: 350,
+          pmax: 1200,
+          cost: 8,
+        }
+      '190':
+        {
+          id: '190',
+          name: 'centrale 190',
+          type: 'coal',
+          pmin: 300,
+          pmax: 1300,
+          cost: 5,
+        }
+      '1100':
+        {
+          id: '1100',
+          name: 'centrale 1100',
+          type: 'coal',
+          pmin: 500,
+          pmax: 1000,
+          cost: 2,
+        }
+playersCount:
+  min: 2
+  max: 5
+epexPrice: 400
+solarPrice: 48
+windPrice: 75
+coefBaseConso: 0.7
+coefVariation: 0.1
+consumerEnergyPrice: 40
+consumerGreenEnergyPrice: 25
+maxPriceHazard: 3000
+maxRatioHazard: 100
+edfRegulatedPrice: 42
+edfTotalVolumeAllowed: 10000
+edfActorId: '2'
+enrCoef: 0.7
+energyLossCoef: 0.03
+initialPhase: enr

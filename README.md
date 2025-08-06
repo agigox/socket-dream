@@ -1,70 +1,176 @@
-# Getting Started with Create React App
+Created Components:
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+1. Main Interface (SocketAPITester.js)
 
-## Available Scripts
+- Tabbed interface with 7 categories
+- Connection status indicator
+- Responsive design with dark theme
 
-In the project directory, you can run:
+2. Authentication Tester
 
-### `npm start`
+- user/login - Login with email/password
+- user/signup - Register new user
+- user/request-password-reset - Request password reset
+- user/reset-password - Complete password reset
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+3. Game Management Tester
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- game/init - Initialize user session
+- game/create - Create new game
+- game/join - Join game as actor
+- game/list operations - List, subscribe, unsubscribe
+- game/get - Get game state
+- game/kick - Remove player
+- game/stop - Stop game
+- game/scenario/list - Get available scenarios
+- Status update operations
 
-### `npm test`
+4. Trading Phases Tester
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- OTC Trading - game/phase_otc/bid_upsert
+- Intraday Market - game/phase_ij/bid_upsert
+- Day-Ahead Market - game/phase_spot_j_1/bid_upsert
+- ARENH - game/phase_arenh/bid
+- Loss Compensation - game/phase_rp/bid_create
+- Bid deletion for all markets
 
-### `npm run build`
+5. Production Management Tester
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- game/production/update - Update production units
+- game/phase_enr/update - Renewable energy control
+- game/phase_ma/update - Balancing market operations
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+6. Administration Tester
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Game control (start/stop/pause/resume)
+- Timer control (pause/resume)
+- Bot management
+- Hazard management (create/delete/list)
+- Scenario updates
 
-### `npm run eject`
+7. System Management Tester
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- server/ping - Health check
+- server/reset - Reset server state
+- server/setPhaseStatus - Manual phase control
+- Connection monitoring
+- Server events monitoring
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+8. Chat Tester
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- game/chat_message - Send private messages
+- game/chat_message/message_seen - Mark messages as seen
+- Chat system documentation and test helpers
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Features:
 
-## Learn More
+✅ Complete API Coverage - All 50+ socket endpoints documented
+✅ Input Validation - Form validation with error messages✅ Response Display - Formatted JSON responses with success/error styling
+✅ Real-time Logging - All messages logged to the main chat area
+✅ Dark Theme - Professional dark UI matching your app
+✅ Responsive Design - Works on different screen sizes
+✅ Documentation - Descriptions and usage info for each endpoint
+✅ Test Helpers - Quick-fill buttons and data generators
+✅ Event Monitoring - Monitor server-to-client events
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The interface is now integrated into your App.js and will appear above the existing chat container when you run the application. Each
+endpoint has its own form with proper validation, response handling, and documentation based on your comprehensive API specification.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+⏺ How the Server Events Monitor Works
 
-### Code Splitting
+The Server Events Monitor is a debugging tool that listens for automatic server-to-client events. Here's how it operates:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. Event Listening Mechanism
 
-### Analyzing the Bundle Size
+When you click "Start Event Monitoring", the system:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+// Sets up listeners for 5 key server events
+const events = [
+'game/list/updated',
+'game/updated',
+'game/phase_otc/bids/updated',
+'game/phase_arenh/bids/updated',
+'game/phase_spot_j_1/bids/updated'
+];
 
-### Making a Progressive Web App
+events.forEach(event => {
+socket.on(event, (data) => {
+addMessage('Server Event', `${event}: ${JSON.stringify(data, null, 2)}`, 'received');
+});
+});
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+2. Monitored Events
 
-### Advanced Configuration
+| Event Name                       | Trigger                                     | Purpose                                         |
+| -------------------------------- | ------------------------------------------- | ----------------------------------------------- |
+| game/list/updated                | Game creation/deletion, player joins/leaves | Updates the games list in real-time             |
+| game/updated                     | Any game state change                       | Complete game state updates (filtered per user) |
+| game/phase_otc/bids/updated      | OTC bid changes                             | Notifies OTC trading participants               |
+| game/phase_arenh/bids/updated    | ARENH bid changes                           | Notifies ARENH participants                     |
+| game/phase_spot_j_1/bids/updated | Day-ahead market changes                    | Notifies SPOT market participants               |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+3. Real-time Message Display
 
-### Deployment
+When server events occur:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+1. Event is received by the socket listener
+2. Data is formatted as JSON with proper indentation
+3. Message is logged to the main chat area with:
 
-### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+    - Sender: "Server Event"
+    - Content: Event name + JSON data
+    - Type: "received" (blue styling)
+    - Timestamp: Current time
+
+4. Event Flow Example
+
+User Action: Creates a new game via "game/create"
+↓
+Server Response: Returns success/failure to creator
+↓
+Server Broadcast: Emits "game/list/updated" to all subscribed users
+↓
+Event Monitor: Captures the event and displays:
+
+Server Event: game/list/updated: [
+{
+"gameId": "game-123",
+"sessionName": "Test Game",
+"status": "waiting",
+"players": 1
+}
+]
+
+5. Benefits for Development
+
+- Real-time Debugging: See exactly when and what data the server sends
+- Event Verification: Confirm that server broadcasts work correctly
+- Data Inspection: Examine the structure of server-sent data
+- Timing Analysis: Understand the sequence of events
+- Subscription Testing: Verify that event subscriptions work
+
+6. Control Functions
+
+Start Monitoring:
+
+- Adds event listeners for all 5 events
+- Shows confirmation message
+- Events are now captured and displayed
+
+Stop Monitoring:
+
+- Removes all event listeners using removeAllListeners()
+- Shows confirmation message
+- Events are no longer captured
+
+7. Usage Tips
+
+1. Start monitoring before testing other endpoints to see their side effects
+1. Use multiple browser tabs to simulate different users and see cross-client events
+1. Watch for game/updated events after any game action to see state changes
+1. Monitor bid events during trading phases to see real-time updates
+1. Check game/list/updated when joining/leaving games
+
+The Server Events Monitor essentially turns your interface into a live debugging console for server-to-client Socket.IO events, making it
+invaluable for understanding the real-time communication flow in your RTE Dream application.

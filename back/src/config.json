@@ -1,0 +1,15 @@
+{
+  "port": 5000,
+  "wsPort": 5001,
+  "env": "dev",
+  "ioServerAddress": "http://localhost:5001",
+  "frontUrl": "http://localhost:3000",
+  "backUrl": "http://localhost:5000",
+  "db": {
+    "host": "localhost",
+    "port": 3306,
+    "username": "dbuser",
+    "password": "password",
+    "database": "dreamdb"
+  }
+}
